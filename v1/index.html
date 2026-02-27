@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <title>Gym Manager Pro - 100% with Auto WhatsApp</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            font-size: 64px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .info-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        /* Main App */
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header-role {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .content {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .member-details {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .member-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .badge-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-expiring {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .reminder-card {
+            background: #fff;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .reminder-card.expired {
+            border-left-color: #ef4444;
+        }
+
+        .auto-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #10b981;
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .setup-card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .setup-steps {
+            margin-top: 15px;
+        }
+
+        .setup-step {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .setup-step strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .code-box {
+            background: #1f2937;
+            color: #10b981;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 15px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-card">
+                <div class="logo">💪</div>
+                <h1>Gym Manager Pro</h1>
+                <p class="subtitle">100% with Automated WhatsApp</p>
+                
+                <div id="loginAlert"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Access Code</label>
+                        <input type="password" id="accessCode" placeholder="Enter your access code" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="role" required>
+                            <option value="frontdesk">Front Desk</option>
+                            <option value="owner">Owner</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit">Login</button>
+                </form>
+
+                <div class="info-box">
+                    <strong>Demo Access:</strong>
+                    Front Desk: <code>desk123</code><br>
+                    Owner: <code>owner123</code>
+                    <br><br>
+                    <strong>✨ New: Auto WhatsApp!</strong><br>
+                    Set it once, messages send automatically every day at 9 AM
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="hidden">
+            <div class="header">
+                <div>
+                    <div class="header-title">💪 Gym Manager Pro</div>
+                    <div class="header-role" id="userRole"></div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('members')">Members</button>
+                <button class="tab" onclick="showTab('add')">Add Member</button>
+                <button class="tab owner-only hidden" onclick="showTab('analytics')">Analytics</button>
+                <button class="tab owner-only hidden" onclick="showTab('automation')">
+                    Auto WhatsApp <span class="auto-badge">NEW</span>
+                </button>
+            </div>
+
+            <div class="content">
+                <!-- Members Tab -->
+                <div id="membersTab" class="tab-content">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search members...">
+                    <div id="membersList"></div>
+                </div>
+
+                <!-- Add Member Tab -->
+                <div id="addTab" class="tab-content hidden">
+                    <div class="form-card">
+                        <h2 class="form-title">Add New Member</h2>
+                        <div id="addAlert"></div>
+                        <form id="addMemberForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number * (with country code)</label>
+                                    <input type="tel" name="phone" placeholder="+919876543210" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" name="email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Membership Type *</label>
+                                    <select name="membershipType" required>
+                                        <option value="Monthly">Monthly</option>
+                                        <option value="Quarterly">Quarterly (3 months)</option>
+                                        <option value="Half-Yearly">Half-Yearly (6 months)</option>
+                                        <option value="Yearly">Yearly</option>
+                                        <option value="Personal Training">Personal Training</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Duration (Months) *</label>
+                                    <input type="number" name="duration" min="1" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount Paid (₹) *</label>
+                                    <input type="number" name="amount" min="0" required>
+                                </div>
+                            </div>
+
+                            <button type="submit">Add Member</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analyticsTab" class="tab-content hidden">
+                    <div id="statsCards" class="stats-grid"></div>
+                </div>
+
+                <!-- Automation Tab -->
+                <div id="automationTab" class="tab-content hidden">
+                    <div class="setup-card" id="setupCard">
+                        <h2 style="margin-bottom: 15px;"> Automated WhatsApp Setup</h2>
+                        <p style="margin-bottom: 15px;">Set up once, messages send automatically every day!</p>
+                        
+                        <div class="setup-steps">
+                            <div class="setup-step">
+                                <strong>Step 1: Add CallMeBot to WhatsApp</strong>
+                                Save this number: <div class="code-box">+34 644 24 08 53</div>
+                                Send this message: <div class="code-box">I allow callmebot to send me messages</div>
+                            </div>
+
+                            <div class="setup-step">
+                                <strong>Step 2: Get Your API Key</strong>
+                                You'll receive an API key in WhatsApp. Enter it below:
+                            </div>
+
+                            <div class="form-group" style="margin-top: 15px;">
+                                <input 
+                                    type="text" 
+                                    id="apiKey" 
+                                    placeholder="Enter your API key here"
+                                    style="background: white; color: #333;"
+                                >
+                            </div>
+
+                            <button onclick="saveApiKey()" style="margin-top: 10px;">
+                                Save & Enable Auto WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="automationStatus" class="hidden">
+                        <div class="alert alert-success">
+                            ✅ Automation Active! Messages will be sent automatically at 9 AM daily.
+                        </div>
+
+                        <div class="form-card">
+                            <h3 class="form-title">Today's Auto-Send Queue</h3>
+                            <p style="color: #666; margin-bottom: 15px;">These messages will be sent automatically:</p>
+                            <div id="autoQueue"></div>
+                        </div>
+
+                        <button onclick="testWhatsApp()" style="max-width: 300px; margin: 20px auto; display: block;">
+                            Send Test Message Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'gymManagerData';
+        const AUTH_KEY = 'gymManagerAuth';
+        const AUTOMATION_KEY = 'whatsappAutomation';
+        
+        const ACCESS_CODES = {
+            'desk123': 'frontdesk',
+            'owner123': 'owner'
+        };
+
+        let currentUser = null;
+        let members = [];
+        let automation = { enabled: false, apiKey: '', phone: '' };
+
+        // Initialize
+        window.addEventListener('load', () => {
+            checkAuth();
+            loadData();
+            setupDailyAutomation();
+        });
+
+        function checkAuth() {
+            const auth = localStorage.getItem(AUTH_KEY);
+            if (auth) {
+                currentUser = JSON.parse(auth);
+                showMainApp();
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = document.getElementById('accessCode').value;
+            const role = document.getElementById('role').value;
+
+            if (ACCESS_CODES[code] === role) {
+                currentUser = { role, code };
+                localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
+                showMainApp();
+            } else {
+                showAlert('loginAlert', 'Invalid access code for selected role', 'error');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem(AUTH_KEY);
+            currentUser = null;
+            location.reload();
+        }
+
+        function showMainApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+
+            if (currentUser.role === 'owner') {
+                document.querySelectorAll('.owner-only').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+                loadAutomation();
+            }
+
+            loadData();
+        }
+
+        function loadData() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            members = data ? JSON.parse(data) : [];
+            renderMembers();
+            if (currentUser && currentUser.role === 'owner') {
+                renderAnalytics();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+            loadData();
+        }
+
+        document.getElementById('addMemberForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            const member = {
+                id: Date.now(),
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                email: formData.get('email') || '',
+                membershipType: formData.get('membershipType'),
+                duration: parseInt(formData.get('duration')),
+                amount: parseFloat(formData.get('amount')),
+                joinDate: new Date().toISOString(),
+                expiryDate: new Date(Date.now() + parseInt(formData.get('duration')) * 30 * 24 * 60 * 60 * 1000).toISOString(),
+                status: 'active'
+            };
+
+            members.push(member);
+            saveData();
+            
+            showAlert('addAlert', '✅ Member added successfully!', 'success');
+            e.target.reset();
+            
+            setTimeout(() => {
+                showTab('members');
+            }, 1500);
+        });
+
+        function renderMembers(searchQuery = '') {
+            const list = document.getElementById('membersList');
+            const filtered = members.filter(m => 
+                m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                m.phone.includes(searchQuery)
+            );
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div style="text-align: center; padding: 60px; color: #999;"><div style="font-size: 64px;">👥</div><p>No members found</p></div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(member => {
+                const daysLeft = Math.ceil((new Date(member.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+                let statusClass = 'badge-active';
+                let statusText = `${daysLeft}d left`;
+                
+                if (daysLeft <= 0) {
+                    statusClass = 'badge-expired';
+                    statusText = 'Expired';
+                } else if (daysLeft <= 7) {
+                    statusClass = 'badge-expiring';
+                    statusText = `${daysLeft}d left`;
+                }
+
+                const showAmount = currentUser.role === 'owner';
+
+                return `
+                    <div class="member-card">
+                        <div class="member-avatar">${member.name.charAt(0).toUpperCase()}</div>
+                        <div class="member-info">
+                            <div class="member-name">${member.name}</div>
+                            <div class="member-details">
+                                📞 ${member.phone}<br>
+                                ${member.membershipType}
+                                ${showAmount ? ` • ₹${member.amount}` : ''}
+                            </div>
+                            <span class="member-badge ${statusClass}">${statusText}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderMembers(e.target.value);
+        });
+
+        function renderAnalytics() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayMembers = members.filter(m => m.joinDate.split('T')[0] === today);
+            
+            const totalRevenue = members.reduce((sum, m) => sum + m.amount, 0);
+            const todayRevenue = todayMembers.reduce((sum, m) => sum + m.amount, 0);
+            const activeMembers = members.filter(m => new Date(m.expiryDate) > new Date()).length;
+
+            const stats = `
+                <div class="stat-card">
+                    <div class="stat-label">Total Members</div>
+                    <div class="stat-value">${members.length}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Members</div>
+                    <div class="stat-value">${activeMembers}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Today's Revenue</div>
+                    <div class="stat-value">₹${todayRevenue}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value">₹${totalRevenue}</div>
+                </div>
+            `;
+
+            document.getElementById('statsCards').innerHTML = stats;
+        }
+
+        // WhatsApp Automation Functions
+        function loadAutomation() {
+            const stored = localStorage.getItem(AUTOMATION_KEY);
+            if (stored) {
+                automation = JSON.parse(stored);
+                if (automation.enabled) {
+                    document.getElementById('setupCard').classList.add('hidden');
+                    document.getElementById('automationStatus').classList.remove('hidden');
+                    updateAutoQueue();
+                }
+            }
+        }
+
+        function saveApiKey() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            if (!apiKey) {
+                alert('Please enter your API key');
+                return;
+            }
+
+            automation = {
+                enabled: true,
+                apiKey: apiKey,
+                phone: currentUser.phone || '+919999999999' // Owner's phone for receiving confirmations
+            };
+
+            localStorage.setItem(AUTOMATION_KEY, JSON.stringify(automation));
+            
+            document.getElementById('setupCard').classList.add('hidden');
+            document.getElementById('automationStatus').classList.remove('hidden');
+            
+            alert('✅ Automation enabled! Messages will be sent automatically at 9 AM daily.');
+            updateAutoQueue();
+        }
+
+        function updateAutoQueue() {
+            const today = new Date();
+            const due = members.filter(m => {
+                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                return daysLeft === 0;
+            });
+
+            const expired = members.filter(m => {
+                const daysExpired = Math.ceil((today - new Date(m.expiryDate)) / (1000 * 60 * 60 * 24));
+                return daysExpired === 2;
+            });
+
+            const queue = [...due, ...expired];
+            
+            const queueHtml = queue.length ? queue.map(m => `
+                <div class="reminder-card">
+                    <strong>${m.name}</strong> - ${m.phone}
+                    <br>
+                    <span style="font-size: 12px; color: #666;">
+                        ${due.includes(m) ? '⚠️ Expiring today' : '🔴 Expired 2 days ago'}
+                    </span>
+                </div>
+            `).join('') : '<p style="color: #999;">No messages scheduled for today 🎉</p>';
+
+            document.getElementById('autoQueue').innerHTML = queueHtml;
+        }
+
+        async function sendWhatsAppMessage(phone, message) {
+            if (!automation.enabled) {
+                alert('Please enable automation first');
+                return;
+            }
+
+            const cleanPhone = phone.replace(/\D/g, '');
+            const encodedMessage = encodeURIComponent(message);
+            const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodedMessage}&apikey=${automation.apiKey}`;
+
+            try {
+                const response = await fetch(url);
+                console.log('WhatsApp sent:', response.ok);
+                return response.ok;
+            } catch (error) {
+                console.error('WhatsApp error:', error);
+                return false;
+            }
+        }
+
+        function setupDailyAutomation() {
+            // Check every hour if it's 9 AM
+            setInterval(() => {
+                const now = new Date();
+                if (now.getHours() === 9 && now.getMinutes() === 0 && automation.enabled) {
+                    sendDailyReminders();
+                }
+            }, 60000); // Check every minute
+        }
+
+        async function sendDailyReminders() {
+            const today = new Date();
+            
+            // Due today
+            const due = members.filter(m => {
+                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                return daysLeft === 0;
+            });
+
+            for (const member of due) {
+                const message = `Hi ${member.name}! 👋\n\nYour gym membership expires TODAY.\n\nPlease visit us to renew and continue your fitness journey! 💪\n\nThank you!`;
+                await sendWhatsAppMessage(member.phone, message);
+                await new Promise(r => setTimeout(r, 2000)); // Wait 2 seconds between messages
+            }
+
+            // Expired 2 days ago
+            const expired = members.filter(m => {
+                const daysExpired = Math.ceil((today - new Date(m.expiryDate)) / (1000 * 60 * 60 * 24));
+                return daysExpired === 2;
+            });
+
+            for (const member of expired) {
+                const message = `Hi ${member.name}! 👋\n\nYour gym membership expired 2 days ago.\n\nWe miss you! Please renew soon to get back to your fitness routine. 🏋️‍♂️\n\nVisit us anytime!\n\nThank you!`;
+                await sendWhatsAppMessage(member.phone, message);
+                await new Promise(r => setTimeout(r, 2000));
+            }
+
+            console.log(`Sent ${due.length + expired.length} automated reminders`);
+        }
+
+        async function testWhatsApp() {
+            const message = '🎉 Test message from Gym Manager Pro! Automation is working!';
+            const success = await sendWhatsAppMessage(automation.phone, message);
+            
+            if (success) {
+                alert('✅ Test message sent! Check your WhatsApp.');
+            } else {
+                alert('❌ Failed to send. Please check your API key and internet connection.');
+            }
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+
+            if (tabName === 'automation') {
+                updateAutoQueue();
+            }
+        }
+
+        function showAlert(elementId, message, type) {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

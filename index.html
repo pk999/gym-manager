@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#6366f1">
-    <title>Gym Manager Pro - 100% with Auto WhatsApp</title>
+    <title>Gym Manager Pro - Complete</title>
     <link rel="manifest" href="manifest.json">
     <style>
         * {
@@ -113,12 +113,6 @@
             color: #666;
         }
 
-        .info-box strong {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-        }
-
         /* Main App */
         .header {
             background: #667eea;
@@ -148,6 +142,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
+            width: auto;
         }
 
         .tabs {
@@ -168,6 +163,7 @@
             border-bottom: 3px solid transparent;
             transition: all 0.3s;
             white-space: nowrap;
+            width: auto;
         }
 
         .tab.active {
@@ -179,6 +175,50 @@
             padding: 20px;
             max-width: 1200px;
             margin: 0 auto;
+        }
+
+        /* Status Dashboard */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .status-card.active-status {
+            border-left: 4px solid #10b981;
+        }
+
+        .status-card.due-status {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .status-card.expired-status {
+            border-left: 4px solid #ef4444;
+        }
+
+        .status-count {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .status-label {
+            color: #666;
+            font-size: 14px;
         }
 
         .stats-grid {
@@ -238,6 +278,13 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .member-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
         }
 
         .member-avatar {
@@ -326,74 +373,88 @@
             border-left: 4px solid #3b82f6;
         }
 
-        .reminder-card {
-            background: #fff;
-            border-left: 4px solid #f59e0b;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .reminder-card.expired {
-            border-left-color: #ef4444;
-        }
-
-        .auto-badge {
-            display: inline-block;
-            padding: 4px 8px;
-            background: #10b981;
-            color: white;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            margin-left: 8px;
-        }
-
-        .setup-card {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
             padding: 20px;
-            border-radius: 15px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
         }
 
-        .setup-steps {
-            margin-top: 15px;
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
         }
 
-        .setup-step {
-            background: rgba(255,255,255,0.1);
-            padding: 12px;
+        .btn-close {
+            background: #ef4444;
+            color: white;
+            border: none;
             border-radius: 8px;
-            margin-bottom: 10px;
+            padding: 8px 16px;
+            cursor: pointer;
             font-size: 14px;
+            width: auto;
         }
 
-        .setup-step strong {
-            display: block;
-            margin-bottom: 5px;
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            margin-top: 10px;
         }
 
-        .code-box {
-            background: #1f2937;
-            color: #10b981;
-            padding: 10px;
-            border-radius: 6px;
-            font-family: monospace;
-            margin: 8px 0;
-            font-size: 13px;
+        .btn-delete:hover {
+            background: #dc2626;
         }
 
         .hidden {
             display: none !important;
         }
 
+        .note {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #1e40af;
+        }
+
         @media (max-width: 768px) {
             .content {
                 padding: 15px;
             }
-            .stats-grid {
+            .stats-grid, .status-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
             .form-row {
@@ -409,7 +470,7 @@
             <div class="login-card">
                 <div class="logo">💪</div>
                 <h1>Gym Manager Pro</h1>
-                <p class="subtitle">100% with Automated WhatsApp</p>
+                <p class="subtitle">Smart Duration & Edit Members</p>
                 
                 <div id="loginAlert"></div>
                 
@@ -435,8 +496,11 @@
                     Front Desk: <code>desk123</code><br>
                     Owner: <code>owner123</code>
                     <br><br>
-                    <strong>✨ New: Auto WhatsApp!</strong><br>
-                    Set it once, messages send automatically every day at 9 AM
+                    <strong>✨ Features:</strong><br>
+                    • Click members to edit<br>
+                    • Smart duration auto-fill<br>
+                    • Status dashboard<br>
+                    • DOB tracking
                 </div>
             </div>
         </div>
@@ -452,18 +516,40 @@
             </div>
 
             <div class="tabs">
-                <button class="tab active" onclick="showTab('members')">Members</button>
+                <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
+                <button class="tab" onclick="showTab('members')">All Members</button>
                 <button class="tab" onclick="showTab('add')">Add Member</button>
                 <button class="tab owner-only hidden" onclick="showTab('analytics')">Analytics</button>
-                <button class="tab owner-only hidden" onclick="showTab('automation')">
-                    Auto WhatsApp <span class="auto-badge">NEW</span>
-                </button>
             </div>
 
             <div class="content">
+                <!-- Dashboard Tab -->
+                <div id="dashboardTab" class="tab-content">
+                    <h2 style="margin-bottom: 20px;">Member Status Overview</h2>
+                    <div class="status-grid">
+                        <div class="status-card active-status" onclick="filterByStatus('active')">
+                            <div class="status-label">Active Members</div>
+                            <div class="status-count" id="activeCount">0</div>
+                            <div style="font-size: 12px; color: #10b981; font-weight: 600;">✓ Up to date</div>
+                        </div>
+                        <div class="status-card due-status" onclick="filterByStatus('due')">
+                            <div class="status-label">Due Soon</div>
+                            <div class="status-count" id="dueCount">0</div>
+                            <div style="font-size: 12px; color: #f59e0b; font-weight: 600;">⚠ 0-7 days</div>
+                        </div>
+                        <div class="status-card expired-status" onclick="filterByStatus('expired')">
+                            <div class="status-label">Expired</div>
+                            <div class="status-count" id="expiredCount">0</div>
+                            <div style="font-size: 12px; color: #ef4444; font-weight: 600;">✕ Past due</div>
+                        </div>
+                    </div>
+
+                    <div id="filteredMembers"></div>
+                </div>
+
                 <!-- Members Tab -->
-                <div id="membersTab" class="tab-content">
-                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search members...">
+                <div id="membersTab" class="tab-content hidden">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search members by name or phone...">
                     <div id="membersList"></div>
                 </div>
 
@@ -471,6 +557,9 @@
                 <div id="addTab" class="tab-content hidden">
                     <div class="form-card">
                         <h2 class="form-title">Add New Member</h2>
+                        <div class="note">
+                            💡 <strong>Tip:</strong> Select membership type and duration will auto-fill!
+                        </div>
                         <div id="addAlert"></div>
                         <form id="addMemberForm">
                             <div class="form-row">
@@ -479,7 +568,7 @@
                                     <input type="text" name="name" required>
                                 </div>
                                 <div class="form-group">
-                                    <label>Phone Number * (with country code)</label>
+                                    <label>Phone Number *</label>
                                     <input type="tel" name="phone" placeholder="+919876543210" required>
                                 </div>
                             </div>
@@ -490,25 +579,37 @@
                                     <input type="email" name="email">
                                 </div>
                                 <div class="form-group">
-                                    <label>Membership Type *</label>
-                                    <select name="membershipType" required>
-                                        <option value="Monthly">Monthly</option>
-                                        <option value="Quarterly">Quarterly (3 months)</option>
-                                        <option value="Half-Yearly">Half-Yearly (6 months)</option>
-                                        <option value="Yearly">Yearly</option>
-                                        <option value="Personal Training">Personal Training</option>
-                                    </select>
+                                    <label>Date of Birth</label>
+                                    <input type="date" name="dob">
                                 </div>
                             </div>
 
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label>Duration (Months) *</label>
-                                    <input type="number" name="duration" min="1" value="1" required>
+                                    <label>Membership Type *</label>
+                                    <select name="membershipType" id="membershipType" required>
+                                        <option value="">-- Select Type --</option>
+                                        <option value="Bi-Weekly" data-duration="0.5">Bi-Weekly (15 days)</option>
+                                        <option value="Monthly" data-duration="1">Monthly (1 month)</option>
+                                        <option value="Quarterly" data-duration="3">Quarterly (3 months)</option>
+                                        <option value="Half-Yearly" data-duration="6">Half-Yearly (6 months)</option>
+                                        <option value="Annual" data-duration="12">Annual (12 months)</option>
+                                    </select>
                                 </div>
+                                <div class="form-group">
+                                    <label>Duration (Months) *</label>
+                                    <input type="number" name="duration" id="duration" min="0.5" step="0.5" value="1" required readonly style="background: #f3f4f6;">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
                                 <div class="form-group">
                                     <label>Amount Paid (₹) *</label>
                                     <input type="number" name="amount" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="date" name="expiryDate" id="expiryDate" readonly style="background: #f3f4f6;">
                                 </div>
                             </div>
 
@@ -521,56 +622,79 @@
                 <div id="analyticsTab" class="tab-content hidden">
                     <div id="statsCards" class="stats-grid"></div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Automation Tab -->
-                <div id="automationTab" class="tab-content hidden">
-                    <div class="setup-card" id="setupCard">
-                        <h2 style="margin-bottom: 15px;"> Automated WhatsApp Setup</h2>
-                        <p style="margin-bottom: 15px;">Set up once, messages send automatically every day!</p>
-                        
-                        <div class="setup-steps">
-                            <div class="setup-step">
-                                <strong>Step 1: Add CallMeBot to WhatsApp</strong>
-                                Save this number: <div class="code-box">+34 644 24 08 53</div>
-                                Send this message: <div class="code-box">I allow callmebot to send me messages</div>
-                            </div>
-
-                            <div class="setup-step">
-                                <strong>Step 2: Get Your API Key</strong>
-                                You'll receive an API key in WhatsApp. Enter it below:
-                            </div>
-
-                            <div class="form-group" style="margin-top: 15px;">
-                                <input 
-                                    type="text" 
-                                    id="apiKey" 
-                                    placeholder="Enter your API key here"
-                                    style="background: white; color: #333;"
-                                >
-                            </div>
-
-                            <button onclick="saveApiKey()" style="margin-top: 10px;">
-                                Save & Enable Auto WhatsApp
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="automationStatus" class="hidden">
-                        <div class="alert alert-success">
-                            ✅ Automation Active! Messages will be sent automatically at 9 AM daily.
-                        </div>
-
-                        <div class="form-card">
-                            <h3 class="form-title">Today's Auto-Send Queue</h3>
-                            <p style="color: #666; margin-bottom: 15px;">These messages will be sent automatically:</p>
-                            <div id="autoQueue"></div>
-                        </div>
-
-                        <button onclick="testWhatsApp()" style="max-width: 300px; margin: 20px auto; display: block;">
-                            Send Test Message Now
-                        </button>
-                    </div>
+        <!-- Edit Member Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Edit Member</h2>
+                    <button class="btn-close" onclick="closeEditModal()">✕ Close</button>
                 </div>
+
+                <div id="editAlert"></div>
+
+                <form id="editMemberForm">
+                    <input type="hidden" id="editMemberId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="editName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="editPhone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="editEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="editDob">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Membership Type *</label>
+                            <select id="editMembershipType" required>
+                                <option value="Bi-Weekly" data-duration="0.5">Bi-Weekly (15 days)</option>
+                                <option value="Monthly" data-duration="1">Monthly (1 month)</option>
+                                <option value="Quarterly" data-duration="3">Quarterly (3 months)</option>
+                                <option value="Half-Yearly" data-duration="6">Half-Yearly (6 months)</option>
+                                <option value="Annual" data-duration="12">Annual (12 months)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (Months) *</label>
+                            <input type="number" id="editDuration" min="0.5" step="0.5" required readonly style="background: #f3f4f6;">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Amount Paid (₹) *</label>
+                            <input type="number" id="editAmount" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Expiry Date *</label>
+                            <input type="date" id="editExpiryDate" required>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        💡 <strong>To renew:</strong> Update amount paid and expiry date will auto-calculate, OR manually set expiry date.
+                    </div>
+
+                    <button type="submit" style="margin-bottom: 10px;">Save Changes</button>
+                    <button type="button" class="btn-delete" onclick="deleteMember()">Delete Member</button>
+                </form>
             </div>
         </div>
     </div>
@@ -578,7 +702,6 @@
     <script>
         const STORAGE_KEY = 'gymManagerData';
         const AUTH_KEY = 'gymManagerAuth';
-        const AUTOMATION_KEY = 'whatsappAutomation';
         
         const ACCESS_CODES = {
             'desk123': 'frontdesk',
@@ -587,13 +710,13 @@
 
         let currentUser = null;
         let members = [];
-        let automation = { enabled: false, apiKey: '', phone: '' };
+        let currentFilter = 'all';
 
         // Initialize
         window.addEventListener('load', () => {
             checkAuth();
             loadData();
-            setupDailyAutomation();
+            setupAutoFillListeners();
         });
 
         function checkAuth() {
@@ -633,7 +756,6 @@
                 document.querySelectorAll('.owner-only').forEach(el => {
                     el.classList.remove('hidden');
                 });
-                loadAutomation();
             }
 
             loadData();
@@ -642,6 +764,7 @@
         function loadData() {
             const data = localStorage.getItem(STORAGE_KEY);
             members = data ? JSON.parse(data) : [];
+            renderDashboard();
             renderMembers();
             if (currentUser && currentUser.role === 'owner') {
                 renderAnalytics();
@@ -653,6 +776,52 @@
             loadData();
         }
 
+        // Smart Duration Auto-Fill
+        function setupAutoFillListeners() {
+            // For Add form
+            const membershipType = document.getElementById('membershipType');
+            const duration = document.getElementById('duration');
+            const expiryDate = document.getElementById('expiryDate');
+
+            membershipType.addEventListener('change', (e) => {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const durationValue = selectedOption.dataset.duration;
+                if (durationValue) {
+                    duration.value = durationValue;
+                    updateExpiryDate('expiryDate', durationValue);
+                }
+            });
+
+            // For Edit form
+            const editMembershipType = document.getElementById('editMembershipType');
+            const editDuration = document.getElementById('editDuration');
+
+            editMembershipType.addEventListener('change', (e) => {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const durationValue = selectedOption.dataset.duration;
+                if (durationValue) {
+                    editDuration.value = durationValue;
+                    updateExpiryDate('editExpiryDate', durationValue);
+                }
+            });
+
+            // Update expiry when amount changes (for renewal)
+            document.getElementById('editAmount').addEventListener('change', () => {
+                const duration = document.getElementById('editDuration').value;
+                if (duration) {
+                    updateExpiryDate('editExpiryDate', duration);
+                }
+            });
+        }
+
+        function updateExpiryDate(fieldId, durationMonths) {
+            const today = new Date();
+            const days = parseFloat(durationMonths) * 30;
+            const expiryDate = new Date(today.getTime() + days * 24 * 60 * 60 * 1000);
+            document.getElementById(fieldId).valueAsDate = expiryDate;
+        }
+
+        // Add Member
         document.getElementById('addMemberForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const formData = new FormData(e.target);
@@ -662,11 +831,12 @@
                 name: formData.get('name'),
                 phone: formData.get('phone'),
                 email: formData.get('email') || '',
+                dob: formData.get('dob') || '',
                 membershipType: formData.get('membershipType'),
-                duration: parseInt(formData.get('duration')),
+                duration: parseFloat(formData.get('duration')),
                 amount: parseFloat(formData.get('amount')),
                 joinDate: new Date().toISOString(),
-                expiryDate: new Date(Date.now() + parseInt(formData.get('duration')) * 30 * 24 * 60 * 60 * 1000).toISOString(),
+                expiryDate: formData.get('expiryDate') ? new Date(formData.get('expiryDate')).toISOString() : new Date(Date.now() + parseFloat(formData.get('duration')) * 30 * 24 * 60 * 60 * 1000).toISOString(),
                 status: 'active'
             };
 
@@ -677,10 +847,118 @@
             e.target.reset();
             
             setTimeout(() => {
-                showTab('members');
+                showTab('dashboard');
             }, 1500);
         });
 
+        // Dashboard
+        function renderDashboard() {
+            const today = new Date();
+            
+            const active = members.filter(m => {
+                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                return daysLeft > 7;
+            });
+
+            const due = members.filter(m => {
+                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                return daysLeft >= 0 && daysLeft <= 7;
+            });
+
+            const expired = members.filter(m => {
+                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                return daysLeft < 0;
+            });
+
+            document.getElementById('activeCount').textContent = active.length;
+            document.getElementById('dueCount').textContent = due.length;
+            document.getElementById('expiredCount').textContent = expired.length;
+
+            // Show all members by default
+            filterByStatus('all');
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            const today = new Date();
+            let filtered = members;
+
+            if (status === 'active') {
+                filtered = members.filter(m => {
+                    const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                    return daysLeft > 7;
+                });
+            } else if (status === 'due') {
+                filtered = members.filter(m => {
+                    const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                    return daysLeft >= 0 && daysLeft <= 7;
+                });
+            } else if (status === 'expired') {
+                filtered = members.filter(m => {
+                    const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+                    return daysLeft < 0;
+                });
+            }
+
+            renderFilteredMembers(filtered, status);
+        }
+
+        function renderFilteredMembers(filtered, status) {
+            const container = document.getElementById('filteredMembers');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 60px; color: #999;">
+                        <div style="font-size: 64px;">✨</div>
+                        <p>No ${status === 'all' ? '' : status} members</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const title = status === 'all' ? 'All Members' : 
+                         status === 'active' ? 'Active Members' :
+                         status === 'due' ? 'Members Due Soon' : 'Expired Members';
+
+            container.innerHTML = `
+                <h3 style="margin: 20px 0;">${title} (${filtered.length})</h3>
+                ${filtered.map(member => renderMemberCard(member)).join('')}
+            `;
+        }
+
+        function renderMemberCard(member) {
+            const daysLeft = Math.ceil((new Date(member.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+            let statusClass = 'badge-active';
+            let statusText = `${daysLeft}d left`;
+            
+            if (daysLeft <= 0) {
+                statusClass = 'badge-expired';
+                statusText = 'Expired';
+            } else if (daysLeft <= 7) {
+                statusClass = 'badge-expiring';
+                statusText = `${daysLeft}d left`;
+            }
+
+            const showAmount = currentUser.role === 'owner';
+
+            return `
+                <div class="member-card" onclick="openEditModal(${member.id})">
+                    <div class="member-avatar">${member.name.charAt(0).toUpperCase()}</div>
+                    <div class="member-info">
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-details">
+                            📞 ${member.phone}<br>
+                            ${member.membershipType}
+                            ${showAmount ? ` • ₹${member.amount}` : ''}
+                            ${member.dob ? ` • DOB: ${new Date(member.dob).toLocaleDateString()}` : ''}
+                        </div>
+                        <span class="member-badge ${statusClass}">${statusText}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render All Members
         function renderMembers(searchQuery = '') {
             const list = document.getElementById('membersList');
             const filtered = members.filter(m => 
@@ -693,42 +971,78 @@
                 return;
             }
 
-            list.innerHTML = filtered.map(member => {
-                const daysLeft = Math.ceil((new Date(member.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
-                let statusClass = 'badge-active';
-                let statusText = `${daysLeft}d left`;
-                
-                if (daysLeft <= 0) {
-                    statusClass = 'badge-expired';
-                    statusText = 'Expired';
-                } else if (daysLeft <= 7) {
-                    statusClass = 'badge-expiring';
-                    statusText = `${daysLeft}d left`;
-                }
-
-                const showAmount = currentUser.role === 'owner';
-
-                return `
-                    <div class="member-card">
-                        <div class="member-avatar">${member.name.charAt(0).toUpperCase()}</div>
-                        <div class="member-info">
-                            <div class="member-name">${member.name}</div>
-                            <div class="member-details">
-                                📞 ${member.phone}<br>
-                                ${member.membershipType}
-                                ${showAmount ? ` • ₹${member.amount}` : ''}
-                            </div>
-                            <span class="member-badge ${statusClass}">${statusText}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            list.innerHTML = filtered.map(member => renderMemberCard(member)).join('');
         }
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
             renderMembers(e.target.value);
         });
 
+        // Edit Member Modal
+        function openEditModal(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+
+            document.getElementById('editMemberId').value = member.id;
+            document.getElementById('editName').value = member.name;
+            document.getElementById('editPhone').value = member.phone;
+            document.getElementById('editEmail').value = member.email || '';
+            document.getElementById('editDob').value = member.dob || '';
+            document.getElementById('editMembershipType').value = member.membershipType;
+            document.getElementById('editDuration').value = member.duration;
+            document.getElementById('editAmount').value = member.amount;
+            document.getElementById('editExpiryDate').valueAsDate = new Date(member.expiryDate);
+
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+            document.getElementById('editAlert').innerHTML = '';
+        }
+
+        document.getElementById('editMemberForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const memberId = parseInt(document.getElementById('editMemberId').value);
+            const memberIndex = members.findIndex(m => m.id === memberId);
+            
+            if (memberIndex === -1) return;
+
+            members[memberIndex] = {
+                ...members[memberIndex],
+                name: document.getElementById('editName').value,
+                phone: document.getElementById('editPhone').value,
+                email: document.getElementById('editEmail').value,
+                dob: document.getElementById('editDob').value,
+                membershipType: document.getElementById('editMembershipType').value,
+                duration: parseFloat(document.getElementById('editDuration').value),
+                amount: parseFloat(document.getElementById('editAmount').value),
+                expiryDate: new Date(document.getElementById('editExpiryDate').value).toISOString(),
+            };
+
+            saveData();
+            showAlert('editAlert', '✅ Member updated successfully!', 'success');
+            
+            setTimeout(() => {
+                closeEditModal();
+            }, 1500);
+        });
+
+        function deleteMember() {
+            if (!confirm('Are you sure you want to delete this member? This cannot be undone!')) {
+                return;
+            }
+
+            const memberId = parseInt(document.getElementById('editMemberId').value);
+            members = members.filter(m => m.id !== memberId);
+            
+            saveData();
+            closeEditModal();
+            showAlert('editAlert', '✅ Member deleted successfully!', 'success');
+        }
+
+        // Analytics
         function renderAnalytics() {
             const today = new Date().toISOString().split('T')[0];
             const todayMembers = members.filter(m => m.joinDate.split('T')[0] === today);
@@ -759,149 +1073,12 @@
             document.getElementById('statsCards').innerHTML = stats;
         }
 
-        // WhatsApp Automation Functions
-        function loadAutomation() {
-            const stored = localStorage.getItem(AUTOMATION_KEY);
-            if (stored) {
-                automation = JSON.parse(stored);
-                if (automation.enabled) {
-                    document.getElementById('setupCard').classList.add('hidden');
-                    document.getElementById('automationStatus').classList.remove('hidden');
-                    updateAutoQueue();
-                }
-            }
-        }
-
-        function saveApiKey() {
-            const apiKey = document.getElementById('apiKey').value.trim();
-            if (!apiKey) {
-                alert('Please enter your API key');
-                return;
-            }
-
-            automation = {
-                enabled: true,
-                apiKey: apiKey,
-                phone: currentUser.phone || '+919999999999' // Owner's phone for receiving confirmations
-            };
-
-            localStorage.setItem(AUTOMATION_KEY, JSON.stringify(automation));
-            
-            document.getElementById('setupCard').classList.add('hidden');
-            document.getElementById('automationStatus').classList.remove('hidden');
-            
-            alert('✅ Automation enabled! Messages will be sent automatically at 9 AM daily.');
-            updateAutoQueue();
-        }
-
-        function updateAutoQueue() {
-            const today = new Date();
-            const due = members.filter(m => {
-                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
-                return daysLeft === 0;
-            });
-
-            const expired = members.filter(m => {
-                const daysExpired = Math.ceil((today - new Date(m.expiryDate)) / (1000 * 60 * 60 * 24));
-                return daysExpired === 2;
-            });
-
-            const queue = [...due, ...expired];
-            
-            const queueHtml = queue.length ? queue.map(m => `
-                <div class="reminder-card">
-                    <strong>${m.name}</strong> - ${m.phone}
-                    <br>
-                    <span style="font-size: 12px; color: #666;">
-                        ${due.includes(m) ? '⚠️ Expiring today' : '🔴 Expired 2 days ago'}
-                    </span>
-                </div>
-            `).join('') : '<p style="color: #999;">No messages scheduled for today 🎉</p>';
-
-            document.getElementById('autoQueue').innerHTML = queueHtml;
-        }
-
-        async function sendWhatsAppMessage(phone, message) {
-            if (!automation.enabled) {
-                alert('Please enable automation first');
-                return;
-            }
-
-            const cleanPhone = phone.replace(/\D/g, '');
-            const encodedMessage = encodeURIComponent(message);
-            const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodedMessage}&apikey=${automation.apiKey}`;
-
-            try {
-                const response = await fetch(url);
-                console.log('WhatsApp sent:', response.ok);
-                return response.ok;
-            } catch (error) {
-                console.error('WhatsApp error:', error);
-                return false;
-            }
-        }
-
-        function setupDailyAutomation() {
-            // Check every hour if it's 9 AM
-            setInterval(() => {
-                const now = new Date();
-                if (now.getHours() === 9 && now.getMinutes() === 0 && automation.enabled) {
-                    sendDailyReminders();
-                }
-            }, 60000); // Check every minute
-        }
-
-        async function sendDailyReminders() {
-            const today = new Date();
-            
-            // Due today
-            const due = members.filter(m => {
-                const daysLeft = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
-                return daysLeft === 0;
-            });
-
-            for (const member of due) {
-                const message = `Hi ${member.name}! 👋\n\nYour gym membership expires TODAY.\n\nPlease visit us to renew and continue your fitness journey! 💪\n\nThank you!`;
-                await sendWhatsAppMessage(member.phone, message);
-                await new Promise(r => setTimeout(r, 2000)); // Wait 2 seconds between messages
-            }
-
-            // Expired 2 days ago
-            const expired = members.filter(m => {
-                const daysExpired = Math.ceil((today - new Date(m.expiryDate)) / (1000 * 60 * 60 * 24));
-                return daysExpired === 2;
-            });
-
-            for (const member of expired) {
-                const message = `Hi ${member.name}! 👋\n\nYour gym membership expired 2 days ago.\n\nWe miss you! Please renew soon to get back to your fitness routine. 🏋️‍♂️\n\nVisit us anytime!\n\nThank you!`;
-                await sendWhatsAppMessage(member.phone, message);
-                await new Promise(r => setTimeout(r, 2000));
-            }
-
-            console.log(`Sent ${due.length + expired.length} automated reminders`);
-        }
-
-        async function testWhatsApp() {
-            const message = '🎉 Test message from Gym Manager Pro! Automation is working!';
-            const success = await sendWhatsAppMessage(automation.phone, message);
-            
-            if (success) {
-                alert('✅ Test message sent! Check your WhatsApp.');
-            } else {
-                alert('❌ Failed to send. Please check your API key and internet connection.');
-            }
-        }
-
         function showTab(tabName) {
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
             
             event.target.classList.add('active');
             document.getElementById(tabName + 'Tab').classList.remove('hidden');
-
-            if (tabName === 'automation') {
-                updateAutoQueue();
-            }
         }
 
         function showAlert(elementId, message, type) {
@@ -912,7 +1089,14 @@
             }, 3000);
         }
 
-        // Service Worker Registration
+        // Close modal on outside click
+        document.getElementById('editModal').addEventListener('click', (e) => {
+            if (e.target.id === 'editModal') {
+                closeEditModal();
+            }
+        });
+
+        // Service Worker
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js');
         }
